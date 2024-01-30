@@ -28,43 +28,6 @@ A User should be able to Sign Up for Service-Bunny without any crashes or bugs.
 - Error Response: User already exists with specified Username (500)
 - Error Response: Body Validation Error (400)
 
-# Locations
-
-**Logged-in User that is a Customer or Manager can create a Location (Create)**
-
-`POST: api/locations`
-
-- Successful Response (201)
-- Error Response: Body Validation Error (400)
-
-**Logged in User that is a Customer can view all of their Locations (Read)**
-
-`GET: api/locations `
-
-- Successful Response (200)
-- Successful Response when there are no Locations (200)
-- Error Response: Location not found (404)
-
- **Logged in User that is a Manager/Technician can view their customer's locations**
-
-`GET: api/locations/:locationId `
-
-- Successful Response (200)
-- Error Response: Location not found (404)
-
-**Logged in User can edit their Location (Update)**
-
-`PUT: api/locations/:locationId`
-
-- Successful Response (200)
-- Error Response: Body Validation Error (400)
-
-**Logged in User can delete their Location (Delete)**
-
-`DELETE: api/locations/:locationId`
-
-- Successful Response (200)
-- Error Response: Location not Found (404)
 
 # Jobs
 
@@ -74,7 +37,6 @@ A User should be able to Sign Up for Service-Bunny without any crashes or bugs.
 
 - Successful Response (200)
 - Error Response: Body Validation Error (400)
-- Error Response: Location does not Exist (404)
 
 **Logged in Users can view jobs they create, accept, or are assigned to (Read)**
 
@@ -83,7 +45,8 @@ A User should be able to Sign Up for Service-Bunny without any crashes or bugs.
 - Successful Response (200)
 - Error Response: Job does not Exist (404)
 
-Logged in User can update their jobs (Update)
+
+**Logged in User can update their jobs (Update)**
 
 `PUT api/jobs/:jobId`
 
@@ -97,6 +60,83 @@ Logged in User can update their jobs (Update)
 
 - Successful Response (200)
 - Error Response: Job does not Exist (404)
+
+
+# Bookings
+
+**Logged in User can add a booking to a job (Create)**
+
+`POST api/bookings`
+
+- Successful Response (201)
+- Error Response: Body Validation Error (400)
+- Error Response: job not found (404)
+
+**User can view all bookings they've made (Read)**
+
+`GET api/bookings` 
+
+- Successful Response (200)
+- Successful Response when there are no reviews (200)
+
+**User can view booking details for a booking (Read)**
+
+`GET api/bookings/:bookingId` 
+
+- Successful Response (200)
+- Successful Response when there are no reviews (200)
+- Error Response: review not found (404)
+
+**Logged in User can update their Review (Update)**
+
+`PUT api/bookings/:bookingId`
+
+- Successful Response (200)
+- Error Response: Body Validation Error (400)
+- Error Response: Review does not Exist (404)
+
+**Logged in User can delete their reviews (Delete)**
+
+`DELETE api/booking/:bookingId`
+
+- Successful Response (200)
+- Error Response: Review does not Exist (404)
+
+
+# Profiles 
+
+** Logged in User can declare what type of profile their account is (Create) **
+
+`POST api/profiles/:profileId`
+
+- Successful Response (201)
+- Error Response: Body Validation Error (400)
+- Error Response: user not found (404)
+
+** Users that are "Managers" can add an image and description to their profile **
+
+`POST api//profiles/:profileId`
+
+- Successful Response (201)
+- Error Response: Body Validation Error (400)
+- Error Response: user not found (404)
+
+** Users should be able to view others profiles **
+
+`GET api/user/profiles`
+
+- Successful Response (200)
+- Successful Response when there are no profiles they're authorized to view
+- Error Response: review not found (404)
+
+** Users should be able to edit their profile status **
+
+`PUT api/user/profiles/:profileId`
+
+- Successful Response (201)
+- Error Response: Body Validation Error (400)
+- Error Response: user not found (404)
+
 
 # Reviews
 
@@ -137,6 +177,45 @@ Logged in User can update their jobs (Update)
 
 - Successful Response (200)
 - Error Response: Review does not Exist (404)
+
+# Locations
+
+**Logged-in User that is a Customer or Manager can create a Location (Create)**
+
+`POST: api/locations`
+
+- Successful Response (201)
+- Error Response: Body Validation Error (400)
+
+**Logged in User that is a Customer can view all of their Locations (Read)**
+
+`GET: api/locations `
+
+- Successful Response (200)
+- Successful Response when there are no Locations (200)
+- Error Response: Location not found (404)
+
+ **Logged in User that is a Manager/Technician can view their customer's locations**
+
+`GET: api/locations/:locationId `
+
+- Successful Response (200)
+- Error Response: Location not found (404)
+
+**Logged in User can edit their Location (Update)**
+
+`PUT: api/locations/:locationId`
+
+- Successful Response (200)
+- Error Response: Body Validation Error (400)
+
+**Logged in User can delete their Location (Delete)**
+
+`DELETE: api/locations/:locationId`
+
+- Successful Response (200)
+- Error Response: Location not Found (404)
+
 
 # Parts
 

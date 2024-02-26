@@ -4,7 +4,7 @@
 
 * ENV set-up 
    * Before starting, be sure to make a .env file using the .env.example as a guide, you can run this command : 
-      * cp .env.example .env 
+      * cp .env.example .env (You will need to fill in the ENV values including your own google maps API key)
 
 * On the Root directory run these commands to set up the right Python3 environment for the backend :
    * pipenv install -r requirements.txt
